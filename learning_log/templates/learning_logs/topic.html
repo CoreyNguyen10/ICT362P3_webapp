@@ -1,0 +1,26 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+  <h2>{{ topic.text }}</h2>
+
+  <p>
+    <a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">
+      Add new entry
+    </a>
+  </p>
+
+  {% if entries %}
+    {% for entry in entries %}
+      <div class="card mb-3">
+        <div class="card-header">
+          {{ entry.date_added }}
+        </div>
+        <div class="card-body">
+          <p class="card-text">{{ entry.text|linebreaks }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No entries for this topic yet.</p>
+  {% endif %}
+{% endblock content %}

@@ -1,0 +1,25 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+  <h2>Your Topics</h2>
+
+  <p>
+    <a class="btn btn-primary" href="{% url 'learning_logs:new_topic' %}">
+      Add new topic
+    </a>
+  </p>
+
+  {% if topics %}
+    <ul class="list-group">
+      {% for topic in topics %}
+        <li class="list-group-item">
+          <a href="{% url 'learning_logs:topic' topic.id %}">
+            {{ topic.text }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You don't have any topics yet.</p>
+  {% endif %}
+{% endblock content %}
